@@ -3,36 +3,38 @@
 ## Internet / WAN
 | Provider | WAN | UXG Max Port |
 |----------|-----|--------------|
-| DNA | WAN 1 | Port 1 |
-| Elisa | WAN 2 | Port 2 |
+| DNA | WAN 1 | Port 5 |
+| Elisa | WAN 2 | Port 4 |
 | Telia | WAN 3 | Port 3 |
-| Starlink TBD | WAN 4 | Port 4 |
 
 ---
 
 ## UXG Max
 | Port | Connection |
 |------|------------|
-| 1 | WAN 1 (DNA) 2.5GbE  |
-| 2 | WAN 2 (Elisa) 2.5GbE |
+| 5 | WAN 1 (DNA) 2.5GbE  |
+| 4 | WAN 2 (Elisa) 2.5GbE |
 | 3 | WAN 3 (Telia) 2.5GbE  |
-| 4 | WAN 4 (Starlink TBD) 2.5GbE  |
-| 5 | Trunk → Vintti-8 2.5GbE  |
+| 2 | WAN 4 Trunk → Vintti-Runko 2.5GbE  |
+| 1 | Empty |
 
 ---
 
-## Vintti-8
+## Vintti-Runko
 | Port | Connection | Type |
 |------|------------|------|
-| 1 | UXG Max LAN Trunk | Trunk 2.5GbE |
-| 2 | CloudKey | Trunk GbE |
-| 3 | AP-Vintti | Trunk GbE |
-| 4 | SW-Olo | Trunk GbE |
-| 5 | SW-Tyo | Trunk GbE |
-| 6 | SW-Vintti-52 | Trunk 2.5GbE |
-| 7 | AP-Mera-P | Trunk GbE  |
-| 8 | AP-Mera-E | Trunk GbE  |
-| 10G | SW-Rack | Trunk 10GbE |
+| 1 |  |  |
+| 2 | 2,5GE SFP to UXG MAX | Trunk 2.5GbE |
+| 3 |  | |
+| 4 | 2,5GE SFP to Olohuone | Trunk 2.5GbE |
+| 5 | | |
+| 6 | 2,5GE SFP to Työhuone | Trunk 2.5GbE |
+| 7 | |  |
+| 8 | 2,5GE SFP to Suurkeittiö | Trunk 2.5GbE |
+| 9 |  |  |
+| 10 | 10GE SFP to Proxmox Asus | Trunk 10GbE |
+| 11 |  | |
+| 12 | 0GE DAC to Vintti 52 | Trunk 10GbE |
 
 ---
 
@@ -44,25 +46,23 @@
 | 25-26 | Lennostin |
 | 27-28 | Linnustin |
 | 29-30 | Axis |
-| 52 | Trunk → Vintti-8 2.5GbE |
+| 52 | |
 
 ---
 
-## SW-Rack-16
+## Asus 
 | Port | Device |
 |------|--------|
-| 1 | R350 10GbE |
-| 2 | R350 10GbE |
-| 3 | R630 10GbE |
-| 4 | R630 10GbE |
-| 5 | R730 10GbE |
-| 6 | R730 10GbE |
-| 9 | Kaapisto-60 10GbE |
-| 10 | Kaapisto-120 10GbE |
-| 11 | Lancache 10GbE |
-| 12 | Trunk → Vintti-8 (10G) |
-| 15 | SW-Rack-8 (Trunk) GbE |
-| 16 | UPS GbE |
+| 1 | pve-hp 2,5GbE |
+| 2 | pve-dell-1 2,5GbE |
+| 3 | pve-dell-2 2,5GbE |
+| 4 | macmini-m1 2,5GbE |
+| 5 | |
+| 6 | |
+| 7 | UPS GbE |
+| 9 | Kaapisto-120 10GbE |
+| 10 | Trunk to Vintti-runkko 10GbE |
+
 
 ---
 
@@ -108,13 +108,12 @@ Internet
    │
    └── UXG Max
         │
-        └── Flex 2.5 PoE (Vintti-8)
-             ├── SW-Vintti-52
-             ├── SW-Rack-16 (10G)
-             ├── SW-Olo
-             │    └── SW-Olohuone-AV
-             ├── SW-Tyo
-             ├── AP-Vintti
-             ├── AP-Mera-P
-             ├── AP-Mera-E
-             └── CloudKey
+        └── Vintti-Runko
+             ├── Olohuone (2.5G)
+             ├── Työhuone (2.5G)
+             ├── Suurkeittiö (2.5G)
+             ├── Proxmox Asus (10G)
+             ├── Vintti-52 (10G)
+                 ├── Cloudkey
+                 ├── Sisu
+                 └── Reolink
