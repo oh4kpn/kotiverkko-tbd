@@ -12,10 +12,10 @@
 ## UXG Max
 | Port | Connection |
 |------|------------|
-| 5 | WAN 1 (DNA) 2.5GbE  |
-| 4 | WAN 2 (Elisa) 2.5GbE |
-| 3 | WAN 3 (Telia) 2.5GbE  |
-| 2 | WAN 4 Trunk → Vintti-Runko 2.5GbE  |
+| 5 | WAN 1 (DNA) (2.5G) |
+| 4 | WAN 2 (Elisa) (2.5G) |
+| 3 | WAN 3 (Telia) (2.5G) |
+| 2 | WAN 4 Trunk → Vintti-Runko (2.5G) |
 | 1 | Empty |
 
 ---
@@ -24,17 +24,17 @@
 | Port | Connection | Type |
 |------|------------|------|
 | 1 |  |  |
-| 2 | 2,5GE SFP to UXG MAX | Trunk 2.5GbE |
+| 2 | SFP+ to UXG MAX | (2.5G) |
 | 3 |  | |
-| 4 | 2,5GE SFP to Olohuone | Trunk 2.5GbE |
+| 4 | SFP+ to Olohuone | (2.5G) |
 | 5 | | |
-| 6 | 2,5GE SFP to Työhuone | Trunk 2.5GbE |
+| 6 | SFP+ to Työhuone | (2.5G) |
 | 7 | |  |
-| 8 | 2,5GE SFP to Suurkeittiö | Trunk 2.5GbE |
+| 8 | SFP+ to Suurkeittiö | (2.5G) |
 | 9 |  |  |
-| 10 | 10GE SFP to Proxmox Asus | Trunk 10GbE |
+| 10 | SFP+ to Proxmox Asus | (10G) |
 | 11 |  | |
-| 12 | 0GE DAC to Vintti 52 | Trunk 10GbE |
+| 12 | DAC to Vintti 52 | (10G) |
 
 ---
 
@@ -46,7 +46,7 @@
 | 25-26 | Lennostin |
 | 27-28 | Linnustin |
 | 29-30 | Axis |
-| 52 | |
+| 50 | Trunk to runko (2.5G) |
 
 ---
 
@@ -60,8 +60,8 @@
 | 5 | |
 | 6 | |
 | 7 | UPS GbE |
-| 9 | Kaapisto-120 10GbE |
-| 10 | Trunk to Vintti-runkko 10GbE |
+| 9 | Kaapisto-120 (10G) |
+| 10 | Trunk to runko (10G) |
 
 
 ---
